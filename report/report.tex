@@ -1,0 +1,303 @@
+% Public research report, data release v1.0. Build: make -C report (see report/Makefile).
+% Every number comes from generated/numbers.tex (report/make_numbers.py, read from results/); figures/ holds the
+% print variants of Figures 1-4 rendered from the same CSV files (python -m apc figures --profile print).
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[textwidth=140mm,top=28mm,bottom=30mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{
+  pdftitle={Does reader-article topical alignment add click signal? Public research report v1.0},
+  pdfauthor={Dmytro Siniukov},
+  pdfsubject={Protocol-locked re-analysis of previously explored data},
+  pdfcreator={LaTeX (report/report.tex)},
+  pdfproducer={pdfTeX},
+  pdfkeywords={click prediction, news recommendation, reproducible research, temporal validation}
+}
+\graphicspath{{figures/}}
+\input{generated/numbers.tex}
+\newcommand{\dcos}{\ensuremath{\Delta_{\mathrm{cos}}}}
+\newcommand{\dpers}{\ensuremath{\Delta_{\mathrm{pers}}}}
+\newcommand{\studylabel}{\emph{protocol-locked re-analysis of previously explored data}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\parskip}{0.4\baselineskip}
+\setlength{\parindent}{0pt}
+
+\title{Does reader--article topical alignment add click signal?\\[0.3em]
+  \large A protocol-locked re-analysis of previously explored Aftenposten click data}
+\author{Dmytro Siniukov\\\small\texttt{dmytro@siniukov.com}}
+\date{Public research report v1.0 \textperiodcentered{} data release v1.0 \textperiodcentered{} 9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}\small
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+\url{https://creativecommons.org/licenses/by/4.0/}.\\
+Attribution: Siniukov, Dmytro (2026). \emph{Does reader--article topical alignment add click signal?}
+Public research report v1.0.
+\end{center}
+
+\section*{Summary}
+
+When a logged-in reader is shown an Aftenposten front-page teaser, does comparing the article with the reader's
+recent and older interests improve five-minute click prediction beyond editorial context, recent popularity, article
+content and reader activity? This report answers the question on the only labelled data that survive: one
+30-hour extract of logged teaser impressions from 1--2 November 2018. The extract had been analysed before, so the
+study is a \studylabel: the analysis plan was frozen before any of its models was fitted, and every result carries that
+label.
+
+Under the frozen protocol, adding two cosine similarities between the article's topic vector and the reader's older
+and recent topic profiles to an L2 logistic regression raises window-stratified ROC AUC by \estCosAll{} (95\,\%
+paired article-bootstrap interval \ciCosAll) on the six evening and night assessment windows (18:00--06:00 UTC). For
+articles unseen in fitting the gain is \estCosUnseen{} \ciCosUnseen; adding all reader features gives \estPersAll{}
+\ciPersAll. All four intervals lie above the prespecified research threshold of $\pm0.005$. The gains do \emph{not}
+appear on the three earlier development folds used for model selection (pooled \dcos{} \estCosDevPooled{}
+\ciCosDevPooled), and the study cannot resolve why. The logistic models with topic inputs rank well but are badly
+calibrated. Nothing here is a causal or production claim.
+
+\section{Data}
+
+\paragraph{Source and dates.} The logged impressions come from Aftenposten's front page and were collected during a
+2018--2019 degree project at KTH hosted by Schibsted. One labelled extract survives: 187{,}314 logged teaser views by
+logged-in readers from 1 November 2018 00:00 to 2 November 2018 06:00 UTC (Thursday 01:00 to Friday 07:00 Oslo
+time), collected in 15 two-hour batches aligned to even UTC hours. Exact duplicate rows (85) are removed, keeping
+the first occurrence.
+
+\paragraph{Unit and label.} A row is one logged view of a teaser carrying a position, for one article, by one
+logged-in reader, at second $t$. The label is 1 if the reader's earliest view of the article page, or of the
+subscription poster shown in place of a locked article, falls within $[t, t+300\,\mathrm{s}]$: it measures click
+intent, not a completed read. It is 0 if the reader has no view of the article in the fetched range.
+
+\paragraph{Sampling and eligibility.} Clicked views were kept with probability 1 and unclicked views with
+probability 0.05, an independent random draw per row. The collection also dropped, and never labelled, views of
+articles that the reader had already opened in the 10-day lookback; views followed by a click more than five minutes
+later but before the batch closed; articles missing from the article snapshot; and articles edited after the view.
+The \textbf{eligible population} is therefore the logged teaser views of logged-in readers that survive these rules.
+Random retention of negatives does not change AUC, but base rates and probabilities refer to the sampled, eligible
+population, and the late-click exclusion means a deployed scorer would see a different population.
+
+\paragraph{Reconstructed topic profiles (U13).} Article topic vectors come from a pretrained 100-topic LDA model.
+The reader's recent profile averages the topic vectors of the articles they clicked in the last 80 hours before the
+view, the older profile those clicked earlier in the 10-day lookback. Both are built from an article snapshot made
+at least eight months later, without a check that those
+history articles were unchanged at view time. Profile vectors, profile flags and the two cosines are therefore
+historical reconstructions, not what the 2018 system stored (protocol assumption U13). The target article's own
+vector is protected by the edit filter above; the history articles are not.
+
+\section{Prior exploration and the protocol lock}
+
+No part of the extract is untouched. Earlier analyses used every row: an earlier model comparison fitted on the
+development hours and validated and tested on the assessment hours, and descriptive analyses of the whole extract.
+The new features of this study (closed-batch popularity, the cosines, corrected reader metadata, the swap control)
+had never been scored, but some design choices, such as including popularity and the slot buckets, were informed by
+the earlier descriptive analyses.
+
+The protocol was therefore frozen as an annotated tag (\texttt{protocol-v1}) on a commit of the author's private
+research repository before any model of this study was fitted. It fixes the arms, folds, model families, grids,
+seeds, metrics, uncertainty method and reading rules. Every arm is reported, the assessment rows were scored once,
+and changes after the freeze are logged as deviations. The public methods document of the repository is an abridged
+derivative of the frozen text that keeps its rules and section numbers. Robustness comes from time-window
+sensitivity, not from independent confirmation: only a later, unexplored period could provide that.
+
+\paragraph{Development versus assessment.} Rows are grouped into the fifteen two-hour blocks. Model selection uses
+three development folds whose validation blocks cover 12:00--18:00 UTC; fitting rows start at 02:05. Assessment uses
+six two-hour windows from 18:00 to 06:00 UTC. At each assessment origin the selected configurations are refitted on
+blocks whose collection batch has closed (300\,s after the batch ends); the block just before the origin is a gap
+and is never fitted there. Figure~\ref{fig:split} shows the timeline. Dynamic features of each impression use only
+information available by its own scoring time.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{print-figure-1-split-timeline.pdf}
+\caption{Temporal split: rows per two-hour block (b0--b14) with positives overlaid; one lane per development fold
+(V1--V3) and assessment window (w1--w6) showing fitting rows from 02:05, the hatched gap block before each origin and
+the validation or scored block. A batch closes 300\,s after it ends, so the block before each origin is never fitted
+there. The dashed line marks where the test rows of an earlier analysis began: the assessment hours had been used
+before.}
+\label{fig:split}
+\end{figure}
+
+\section{Feature sets, models and metrics}
+
+The arms are nested. \textbf{C} holds slot, article age, section, daypart, past-only article popularity and the
+article topic vector. \textbf{Dm} adds reader activity (profile availability, corrected history length, recency,
+click ages) and the shape of the reader's profiles. \textbf{Dc} adds exactly two inputs to Dm: the cosine between the
+article vector and the reader's older profile, and between the article vector and the recent profile. \textbf{D}
+adds the two profile vectors themselves. The primary contrast is $\dcos = \mathrm{sAUC}(\mathrm{Dc}) -
+\mathrm{sAUC}(\mathrm{Dm})$; the key secondary contrast is $\dpers = \mathrm{sAUC}(\mathrm{D}) -
+\mathrm{sAUC}(\mathrm{C})$. A swap control recomputes the cosines from an eligible earlier profile.
+
+The primary model family is L2 logistic regression, tuned per arm on the development folds. Histogram gradient
+boosting and a small feed-forward network compete for the best predictive pipeline on D. The metric is the
+window-stratified ROC AUC (sAUC): pairs of a clicked and an unclicked view are compared only within the same
+two-hour window, so differences in click rates between windows cannot inflate it. Intervals are 95\,\% percentile
+intervals of a paired bootstrap that resamples articles (B~=~2000), because views of the same article are dependent.
+Readings follow rules fixed in advance, with a research threshold of $\pm0.005$ AUC.
+
+\section{Results}
+
+\begin{table}[H]
+\centering\small
+\caption{Paired gains in window-stratified AUC on the assessment windows (L2 logistic regression, same impressions,
+95\,\% paired article-bootstrap intervals). ``Unseen'' articles have no row in the fitting data of their window.}
+\label{tab:headline}
+\begin{tabular}{llrl}
+\toprule
+Contrast & Articles & Gain & 95\,\% interval\\
+\midrule
+\dcos{} (primary): Dc $-$ Dm & all & \estCosAll & \ciCosAll\\
+ & unseen in fitting & \estCosUnseen & \ciCosUnseen\\
+ & seen in fitting & \estCosSeen & \ciCosSeen\\
+\addlinespace
+\dpers{} (key secondary): D $-$ C & all & \estPersAll & \ciPersAll\\
+ & unseen in fitting & \estPersUnseen & \ciPersUnseen\\
+ & seen in fitting & \estPersSeen & \ciPersSeen\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:headline} and Figure~\ref{fig:gains} give the registered estimates on \nAssessRows{} assessment
+impressions of \nAssessArticles{} articles. Both headline contrasts lie above the research threshold for all
+articles and for articles unseen in fitting; the seen-article slice is descriptive. A paired gain is not the model's
+accuracy: the logistic models reach an sAUC of \saucDm{} without and \saucDc{} with the cosines (D: \saucD), against
+\saucS{} for the slot-only baseline and \saucC{} for the history-free comparator C. The selected predictive pipeline,
+gradient boosting on D, reaches \saucHgbD{} \saucHgbDCI.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{print-figure-2-paired-gains.pdf}
+\caption{Paired differences in window-stratified ROC AUC with 95\,\% paired article-bootstrap intervals for all,
+seen and unseen articles; the shaded band marks the $\pm0.005$ research threshold. Profile-derived inputs, including
+the cosines, use article vectors from the later snapshot (U13): reader profiles are historical reconstructions, not
+view-time values.}
+\label{fig:gains}
+\end{figure}
+
+\paragraph{Development folds.} The gain is positive in each of the six assessment windows (from \cosWindowMin{} to
+\cosWindowMax), but not on the development folds: V1 \estCosDevOne, V2 \estCosDevTwo, V3 \estCosDevThree, pooled
+\estCosDevPooled{} \ciCosDevPooled{} (Figure~\ref{fig:windows}). A single model per arm fitted at the 18:00 origin
+(S-STATIC) gives the same assessment gain, so the repeated refitting does not create it. The cause of the
+difference between the periods is unresolved; the registered reading is the assessment result, as the protocol
+prescribes, and it is limited to one evening and night.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{print-figure-3a-window-stability.pdf}
+\renewcommand{\thefigure}{3a}
+\caption{\dcos{} and \dpers{} per development fold (V1--V3, validation blocks 12:00--18:00 UTC, hollow squares) and
+per assessment window (w1--w6, 18:00--06:00 UTC, filled circles), with 95\,\% paired article-bootstrap intervals; the
+shaded bands give each period's pooled estimate and interval. Crosses: S-STATIC (exploratory), one model per arm
+fitted at the 18:00 origin scoring all six windows.}
+\label{fig:windows}
+\end{figure}
+
+\section{Calibration and finding F5}
+
+Discrimination and calibration separate (Figure~\ref{fig:calibration}). The slot-only model and the gradient-boosting
+winner are close to calibrated on the population scale (calibration slope \slopeS{} and \slopeHgbD; log loss
+\loglossS{} and \loglossHgbD). The logistic models with topic inputs are not: their slopes are \slopeDm{} (Dm),
+\slopeDc{} (Dc) and \slopeD{} (D), with log loss \loglossDc--\loglossDm. Their outputs are scores for ranking, not
+click probabilities.
+
+Finding F5, recorded after evaluation: every logistic model with topic inputs gives predicted probabilities above
+0.99 (sampled-data scale) to a small share of assessment rows, all from two articles unseen in fitting, whose
+standardized topic weights lie far outside the fitting range and are extrapolated linearly. Their exact count is
+withheld because it describes fewer than three articles. The registered estimates include those rows, as the
+protocol requires. Excluding the two articles is a post-hoc diagnostic without refitting: \dcos{} becomes
+\estCosFiveExcl{} and \dpers{} \estPersFiveExcl{} (point estimates only).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{print-figure-3b-reliability.pdf}
+\addtocounter{figure}{-1}
+\renewcommand{\thefigure}{3b}
+\caption{Reliability on the population scale for logistic Dm, Dc, D and the gradient-boosting winner, with 95\,\%
+article-bootstrap intervals per bin, and sAUC against calibration slope per arm. For logistic Dm, Dc and D the top
+decile's mean prediction is withheld (F5): the open marker sits at the decile's lowest prediction and the arrow shows
+that all its predictions lie above it. The population scale applies the prior correction
+$\sigma(\mathrm{logit}\,p - \ln 20)$ for the 5\,\% retention of unclicked views.}
+\label{fig:calibration}
+\end{figure}
+
+\section{Sensitivity analyses}
+
+The prespecified sensitivity analyses are exploratory refits of the logistic arms (Table~\ref{tab:sensitivity},
+Figure~\ref{fig:sensitivity}). Under the earlier label-horizon timing (S-AVAIL), refitting at each batch close (S-FRESH) or
+once at 18:00 (S-STATIC), real-time popularity only (S-POP), 30- and 120-minute popularity windows (S-W30, S-W120)
+and the editorial hotness and lifetime settings (S-HOT), both contrasts stay above the research threshold.
+Resampling clusters of a proxy for reader identity (the first-click time) gives intervals far narrower than the
+article-cluster intervals. None of the analyses varies the profile reconstruction
+(U13), the extract itself or the sampling.
+
+\begin{table}[H]
+\centering\small
+\caption{Sensitivity analyses (exploratory; all articles; 95\,\% paired article-bootstrap intervals, except the
+proxy-cluster row, which clusters by first-click date).}
+\label{tab:sensitivity}
+\begin{tabular}{lrlrl}
+\toprule
+Analysis & \dcos & 95\,\% interval & \dpers & 95\,\% interval\\
+\midrule
+Registered & \estCosAll & \ciCosAll & \estPersAll & \ciPersAll\\
+\sensitivityRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{print-figure-4-sensitivity.pdf}
+\caption{\dcos{} and \dpers{} under each prespecified sensitivity analysis and two zero-fit diagnostics, with
+95\,\% paired article-bootstrap intervals where available; \dcos{} of the swap control with and without donor
+activity matching. The proxy-cluster intervals are narrower than the markers.}
+\label{fig:sensitivity}
+\end{figure}
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{One evening and night of one newspaper}, from data that had been explored before. The result can be
+  confirmed only on a later, unexplored period.
+\item \textbf{Sampled negatives and an eligibility filter}: probabilities and base rates refer to the sampled,
+  eligible population, which excludes views followed by a late click.
+\item \textbf{Reconstructed reader profiles (U13)}: profile-derived inputs, including the cosines, come from a later
+  article snapshot.
+\item \textbf{Calibration (F5)}: the logistic topic models are badly calibrated; two unseen articles carry extreme
+  predictions.
+\item \textbf{Development folds}: the gain does not appear there, for reasons the study cannot resolve.
+\item \textbf{No causal or production claim}: slots were assigned by editors, and nothing here measures click-through
+  uplift in a deployed recommender.
+\end{itemize}
+
+\section{Reproducibility and availability}
+
+The repository contains the analysis code, the public methods document, the deviations log, the verification record
+and the disclosure-reviewed aggregate release v1.0 (nine CSV tables, their data manifest, figures and chart
+specifications). Three classes of work are possible:
+\begin{enumerate}
+\item \textbf{Regenerated from the aggregate tables}, by anyone: every number in this report, the tables and all
+  figures (this report is built from them by \texttt{make -C report}).
+\item \textbf{Exercised synthetically}, by anyone: the full pipeline on a synthetic event stream with a planted
+  effect, in a pinned Docker image without network access. Synthetic scores are not results.
+\item \textbf{Rerun from the real inputs}, only by their holders: the labelled extract and the article snapshot are
+  not public. The code reads them in a documented input layout to which the author converts the original files.
+\end{enumerate}
+Every published cell has at least 10 clicked and 10 unclicked impressions from at least 3 articles; withheld values
+are blank. Row-level data, the article snapshot and the topic model are not released. KTH, Schibsted and
+Aftenposten are named factually, to describe the data source and the project's origin. This implies no endorsement
+by them, no approval of a degree and no publication of the original research by them.
+
+\end{document}

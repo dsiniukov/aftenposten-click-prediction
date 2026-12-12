@@ -1,0 +1,100 @@
+# Self-contained checks: no secrets, no private mounts, no network access from the analysis itself.
+# Actions are pinned to full commit SHAs; the comment names the upstream release tag.
+# requirements.lock is resolved for linux/arm64, hence the arm64 runners.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: tests, release checks, figure reproduction
+    runs-on: ubuntu-24.04-arm
+    # The suite takes 16 min in Docker on 8 local CPUs; the first hosted run (4 vCPU) hit a 30-min limit.
+    timeout-minutes: 90
+    env:
+      PYTHONHASHSEED: "0"
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install hash-locked dependencies
+        run: |
+          python -m pip install --require-hashes --no-deps --only-binary=:all: \
+            --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu \
+            -r requirements.lock
+          python -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements-figures.lock
+      - name: Unit, synthetic end-to-end and release tests (synthetic data only)
+        run: python -m pytest -q -p no:cacheprovider
+      - name: Aggregate release review (checksums, disclosure rule, consistency)
+        run: python scripts/review_results.py
+      - name: Disclosure and hygiene checks over every published file
+        run: python scripts/check_public_release.py
+      - name: Download bundle and manifest are reproducible
+        run: python scripts/build_download_manifest.py --check
+      - name: Figures and Vega-Lite specs regenerate byte for byte
+        run: |
+          PYTHONPATH=src python -m apc figures
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+
+  docker-synthetic:
+    name: synthetic end-to-end run in Docker
+    runs-on: ubuntu-24.04-arm
+    # Smoke run plus suite: 40 min on 8 local CPUs; the first hosted run (4 vCPU) took 31 min for the
+    # smoke run alone and hit a 45-min limit. Runners with 2 CPUs need about twice as long.
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image (build context is requirements.lock only)
+        run: docker build -f docker/Dockerfile -t apc:protocol-v1 .
+      - name: Synthetic selection, assessment, evaluation and tests (--network none)
+        run: |
+          mkdir -p runs && chmod a+rwx runs
+          APC_DOCKER_CPUS="$(nproc)" scripts/docker-run.sh smoke   # hosted arm runners have 2 or 4 CPUs
+          python3 - <<'PY'
+          import json, pathlib
+          (run,) = pathlib.Path("runs").glob("*-smoke")
+          s = json.loads((run / "smoke-summary.json").read_text())
+          m = json.loads((run / "manifest.json").read_text())
+          assert s["ok"] and s["pytest_returncode"] == 0, s
+          assert m["dataset"] == "synthetic+real" and m["clean_tree"], m
+          assert "real_audit" not in s, "no private data in CI"
+          print("synthetic smoke ok:", run.name)
+          PY
+
+  notebook:
+    name: walkthrough notebook executes
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install figure and Jupyter dependencies (hash-locked)
+        run: |
+          python -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements-figures.lock
+          python -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements-notebook.lock
+      - name: Execute the notebook through Jupyter (fresh kernel)
+        run: jupyter nbconvert --to notebook --execute --output-dir "$RUNNER_TEMP" notebooks/walkthrough.ipynb
+      - name: Headline table and figures match the aggregate release
+        run: python scripts/check_notebook_run.py "$RUNNER_TEMP/walkthrough.ipynb"

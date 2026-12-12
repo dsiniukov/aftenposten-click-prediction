@@ -1,0 +1,3 @@
+# Build context = the lock file only. Code, data, runs, environments and secrets never enter the image.
+*
+!requirements.lock

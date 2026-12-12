@@ -1,0 +1,32 @@
+# Feature-set membership of protocol-v1 (protocol sections 4.1 and 4.2).
+# Transformations per family are defined with the field table in src/apc/features.py.
+feature_list_version: features-v1
+
+groups:
+  slot: [slot]
+  context: [log_age_pub, section, daypart]
+  popularity: [pop_clk, pop_cb_imp, pop_cb_ctr, pop_cb_empty]
+  topic: [art_topic]
+  activity: [has_older, has_recent, has_click, log_hist_n, log_recency, log_mean_age, log_first_age]
+  shape: [shape_older, shape_recent]
+  cosine: [cos_older, cos_recent]
+  profile: [older_topic, recent_topic]
+
+arms:
+  S: [slot]
+  A: [slot, context]
+  B: [slot, context, popularity]
+  C: [slot, context, popularity, topic]
+  Dm: [slot, context, popularity, topic, activity, shape]
+  Dc: [slot, context, popularity, topic, activity, shape, cosine]
+  D: [slot, context, popularity, topic, activity, shape, cosine, profile]
+
+# Swap arms: same columns as their base arm; the listed groups come from the donor profile (protocol 4.5).
+swap_arms:
+  Dc_sh: {base: Dc, donor_groups: [cosine]}
+  Dsh: {base: D, donor_groups: [cosine, profile]}
+
+families:
+  lr: [S, A, B, C, Dm, Dc, D, Dc_sh, Dsh]
+  hgb: [C, Dm, Dc, D]
+  mlp: [D]

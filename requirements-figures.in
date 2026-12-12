@@ -1,0 +1,6 @@
+# Figures-only dependencies (protocol 14 step 13): `python -m apc figures` reads the aggregate CSVs in results/ and
+# writes PDF/SVG. The analysis image and requirements.lock are unchanged; shared versions are constrained to it.
+# Lock: uv pip compile requirements-figures.in --constraint requirements.lock --universal --generate-hashes
+#       --python-version 3.13 -o requirements-figures.lock
+matplotlib>=3.10,<4
+pyyaml>=6

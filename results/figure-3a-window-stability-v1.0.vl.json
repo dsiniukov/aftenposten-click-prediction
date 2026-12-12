@@ -1,0 +1,775 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": "Figure 3a. Development folds and assessment windows",
+ "description": "Three development folds (V1-V3, validation blocks 12:00-18:00 UTC, hollow orange squares) and six assessment windows (w1-w6, scored blocks 18:00-06:00 UTC, filled blue circles), each with its 95 % paired article-bootstrap interval; the shaded bands give each period's pooled estimate and interval. Pooled Δcos: development -0.0027 [-0.0247, +0.0206], assessment +0.0225 [+0.0114, +0.0398]. Pooled Δpers: development +0.0205 [-0.0055, +0.0539], assessment +0.0446 [+0.0264, +0.0722]. Crosses: S-STATIC (exploratory), one model per arm fitted at the 18:00 origin scoring all six windows. Under S-STATIC Δcos stays between +0.020 and +0.038 in all 6 assessment windows, so repeated refitting was unnecessary for the observed assessment gain. The cause of the difference between the periods is unresolved. Profile-derived inputs, including the cosines, use article vectors from the later cache (U13): reader profiles are historical reconstructions, not view-time values. Protocol-locked re-analysis of previously explored data.",
+ "data": {
+  "url": "window-deltas-v1.0.csv",
+  "format": {
+   "type": "csv"
+  }
+ },
+ "config": {
+  "aria": true,
+  "font": "sans-serif",
+  "axis": {
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  }
+ },
+ "vconcat": [
+  {
+   "title": {
+    "text": "Δcos = Dc − Dm (primary)",
+    "anchor": "start"
+   },
+   "width": 460,
+   "height": 170,
+   "layer": [
+    {
+     "data": {
+      "values": [
+       {
+        "lo": -0.005,
+        "hi": 0.005
+       }
+      ]
+     },
+     "mark": {
+      "type": "rect",
+      "color": "#e6e6e6",
+      "aria": false
+     },
+     "encoding": {
+      "y": {
+       "field": "lo",
+       "type": "quantitative"
+      },
+      "y2": {
+       "field": "hi"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'cos' && indexof(datum.window, 'pooled_') == 0"
+      }
+     ],
+     "mark": {
+      "type": "rect",
+      "opacity": 0.25
+     },
+     "encoding": {
+      "x": {
+       "field": "start_utc",
+       "type": "temporal"
+      },
+      "x2": {
+       "field": "end_utc"
+      },
+      "y": {
+       "field": "ci_low",
+       "type": "quantitative",
+       "title": "ΔAUC"
+      },
+      "y2": {
+       "field": "ci_high"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      },
+      "tooltip": [
+       {
+        "field": "window"
+       },
+       {
+        "field": "delta",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_low",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_high",
+        "format": "+.4f"
+       },
+       {
+        "field": "n_pos",
+        "format": ","
+       },
+       {
+        "field": "n_neg",
+        "format": ","
+       }
+      ]
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'cos' && indexof(datum.window, 'pooled_') == 0"
+      }
+     ],
+     "mark": {
+      "type": "rule",
+      "strokeWidth": 2
+     },
+     "encoding": {
+      "x": {
+       "field": "start_utc",
+       "type": "temporal"
+      },
+      "x2": {
+       "field": "end_utc"
+      },
+      "y": {
+       "field": "delta",
+       "type": "quantitative"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'cos' && indexof(datum.window, 'pooled_') == 0"
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      },
+      {
+       "calculate": "'Pooled ' + datum.role + ': ' + format(datum.delta, '+.4f') + ' [' + format(datum.ci_low, '+.4f') + ', ' + format(datum.ci_high, '+.4f') + ']'",
+       "as": "pooled_label"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "baseline": "top",
+      "dy": 2,
+      "fontSize": 11
+     },
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "value": 0
+      },
+      "text": {
+       "field": "pooled_label"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'cos' && indexof(datum.window, 'pooled_') != 0 && isValid(datum.delta)"
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      }
+     ],
+     "mark": "rule",
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "field": "ci_low",
+       "type": "quantitative"
+      },
+      "y2": {
+       "field": "ci_high"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'cos' && indexof(datum.window, 'pooled_') != 0 && isValid(datum.delta)"
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      }
+     ],
+     "mark": {
+      "type": "point",
+      "strokeWidth": 1.5
+     },
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "field": "delta",
+       "type": "quantitative"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      },
+      "shape": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "square",
+         "circle"
+        ]
+       },
+       "title": "Period"
+      },
+      "fill": {
+       "condition": {
+        "test": "datum.role == 'assessment'",
+        "value": "#0072B2"
+       },
+       "value": "white"
+      },
+      "size": {
+       "field": "pair_weight",
+       "type": "quantitative",
+       "legend": null
+      },
+      "description": {
+       "field": "window"
+      },
+      "tooltip": [
+       {
+        "field": "window"
+       },
+       {
+        "field": "role"
+       },
+       {
+        "field": "delta",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_low",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_high",
+        "format": "+.4f"
+       },
+       {
+        "field": "n_pos",
+        "format": ","
+       },
+       {
+        "field": "n_neg",
+        "format": ","
+       }
+      ]
+     }
+    },
+    {
+     "data": {
+      "url": "sensitivity-v1.0.csv",
+      "format": {
+       "type": "csv"
+      }
+     },
+     "transform": [
+      {
+       "filter": "datum.analysis == 'S-STATIC' && datum.contrast == 'cos' && test(/^w[0-9]+$/, datum.slice)"
+      },
+      {
+       "lookup": "slice",
+       "from": {
+        "data": {
+         "url": "window-deltas-v1.0.csv",
+         "format": {
+          "type": "csv"
+         }
+        },
+        "key": "window",
+        "fields": [
+         "start_utc",
+         "end_utc"
+        ]
+       }
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      }
+     ],
+     "mark": {
+      "type": "point",
+      "shape": "cross",
+      "color": "#000000",
+      "size": 40,
+      "xOffset": 10
+     },
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "field": "estimate",
+       "type": "quantitative"
+      },
+      "tooltip": [
+       {
+        "field": "analysis"
+       },
+       {
+        "field": "slice",
+        "title": "window"
+       },
+       {
+        "field": "estimate",
+        "format": "+.4f"
+       },
+       {
+        "field": "note"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "text": "Δpers = D − C (key secondary)",
+    "anchor": "start"
+   },
+   "width": 460,
+   "height": 170,
+   "layer": [
+    {
+     "data": {
+      "values": [
+       {
+        "lo": -0.005,
+        "hi": 0.005
+       }
+      ]
+     },
+     "mark": {
+      "type": "rect",
+      "color": "#e6e6e6",
+      "aria": false
+     },
+     "encoding": {
+      "y": {
+       "field": "lo",
+       "type": "quantitative"
+      },
+      "y2": {
+       "field": "hi"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'pers' && indexof(datum.window, 'pooled_') == 0"
+      }
+     ],
+     "mark": {
+      "type": "rect",
+      "opacity": 0.25
+     },
+     "encoding": {
+      "x": {
+       "field": "start_utc",
+       "type": "temporal"
+      },
+      "x2": {
+       "field": "end_utc"
+      },
+      "y": {
+       "field": "ci_low",
+       "type": "quantitative",
+       "title": "ΔAUC"
+      },
+      "y2": {
+       "field": "ci_high"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      },
+      "tooltip": [
+       {
+        "field": "window"
+       },
+       {
+        "field": "delta",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_low",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_high",
+        "format": "+.4f"
+       },
+       {
+        "field": "n_pos",
+        "format": ","
+       },
+       {
+        "field": "n_neg",
+        "format": ","
+       }
+      ]
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'pers' && indexof(datum.window, 'pooled_') == 0"
+      }
+     ],
+     "mark": {
+      "type": "rule",
+      "strokeWidth": 2
+     },
+     "encoding": {
+      "x": {
+       "field": "start_utc",
+       "type": "temporal"
+      },
+      "x2": {
+       "field": "end_utc"
+      },
+      "y": {
+       "field": "delta",
+       "type": "quantitative"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'pers' && indexof(datum.window, 'pooled_') == 0"
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      },
+      {
+       "calculate": "'Pooled ' + datum.role + ': ' + format(datum.delta, '+.4f') + ' [' + format(datum.ci_low, '+.4f') + ', ' + format(datum.ci_high, '+.4f') + ']'",
+       "as": "pooled_label"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "baseline": "top",
+      "dy": 2,
+      "fontSize": 11
+     },
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "value": 0
+      },
+      "text": {
+       "field": "pooled_label"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'pers' && indexof(datum.window, 'pooled_') != 0 && isValid(datum.delta)"
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      }
+     ],
+     "mark": "rule",
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "field": "ci_low",
+       "type": "quantitative"
+      },
+      "y2": {
+       "field": "ci_high"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.contrast == 'pers' && indexof(datum.window, 'pooled_') != 0 && isValid(datum.delta)"
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      }
+     ],
+     "mark": {
+      "type": "point",
+      "strokeWidth": 1.5
+     },
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "field": "delta",
+       "type": "quantitative"
+      },
+      "color": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "#E69F00",
+         "#0072B2"
+        ]
+       },
+       "title": "Period"
+      },
+      "shape": {
+       "field": "role",
+       "scale": {
+        "domain": [
+         "development",
+         "assessment"
+        ],
+        "range": [
+         "square",
+         "circle"
+        ]
+       },
+       "title": "Period"
+      },
+      "fill": {
+       "condition": {
+        "test": "datum.role == 'assessment'",
+        "value": "#0072B2"
+       },
+       "value": "white"
+      },
+      "size": {
+       "field": "pair_weight",
+       "type": "quantitative",
+       "legend": null
+      },
+      "description": {
+       "field": "window"
+      },
+      "tooltip": [
+       {
+        "field": "window"
+       },
+       {
+        "field": "role"
+       },
+       {
+        "field": "delta",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_low",
+        "format": "+.4f"
+       },
+       {
+        "field": "ci_high",
+        "format": "+.4f"
+       },
+       {
+        "field": "n_pos",
+        "format": ","
+       },
+       {
+        "field": "n_neg",
+        "format": ","
+       }
+      ]
+     }
+    },
+    {
+     "data": {
+      "url": "sensitivity-v1.0.csv",
+      "format": {
+       "type": "csv"
+      }
+     },
+     "transform": [
+      {
+       "filter": "datum.analysis == 'S-STATIC' && datum.contrast == 'pers' && test(/^w[0-9]+$/, datum.slice)"
+      },
+      {
+       "lookup": "slice",
+       "from": {
+        "data": {
+         "url": "window-deltas-v1.0.csv",
+         "format": {
+          "type": "csv"
+         }
+        },
+        "key": "window",
+        "fields": [
+         "start_utc",
+         "end_utc"
+        ]
+       }
+      },
+      {
+       "calculate": "(time(toDate(datum.start_utc)) + time(toDate(datum.end_utc))) / 2",
+       "as": "mid"
+      }
+     ],
+     "mark": {
+      "type": "point",
+      "shape": "cross",
+      "color": "#000000",
+      "size": 40,
+      "xOffset": 10
+     },
+     "encoding": {
+      "x": {
+       "field": "mid",
+       "type": "temporal",
+       "title": "Scored 2-hour block (UTC)"
+      },
+      "y": {
+       "field": "estimate",
+       "type": "quantitative"
+      },
+      "tooltip": [
+       {
+        "field": "analysis"
+       },
+       {
+        "field": "slice",
+        "title": "window"
+       },
+       {
+        "field": "estimate",
+        "format": "+.4f"
+       },
+       {
+        "field": "note"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": "Figure 3b. Reliability and the separation of discrimination from calibration",
+ "description": "Reliability diagram on the population scale for LR Dm, Dc, D and the Track S winner (HGB D), with 95 % article-bootstrap intervals per bin; and within-window sAUC against calibration slope per arm. For LR Dm, Dc and D the top decile's mean prediction is withheld (disclosure review, deviation F5): the open marker sits at the decile's lowest prediction and the arrow shows that all its predictions lie above it. Probabilities above 0.99 occur only on the sampled-data scale (model output on rows with 5 % negative retention); the population scale applies the prior correction sigma(logit p - ln 20), which maps 0.99 to 0.83. Protocol-locked re-analysis of previously explored data.",
+ "data": {
+  "url": "arm-metrics-v1.0.csv",
+  "format": {
+   "type": "csv"
+  }
+ },
+ "config": {
+  "aria": true,
+  "font": "sans-serif",
+  "axis": {
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  }
+ },
+ "transform": [
+  {
+   "filter": "datum.calibration_slope != null && datum.sauc_all_ci_low != null"
+  }
+ ],
+ "width": 360,
+ "height": 260,
+ "layer": [
+  {
+   "mark": "rule",
+   "encoding": {
+    "x": {
+     "field": "sauc_all_ci_low",
+     "type": "quantitative",
+     "scale": {
+      "zero": false
+     },
+     "title": "Within-window discrimination (sAUC, all rows)"
+    },
+    "x2": {
+     "field": "sauc_all_ci_high"
+    },
+    "y": {
+     "field": "calibration_slope",
+     "type": "quantitative",
+     "title": "Calibration slope (population scale)"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 80
+   },
+   "encoding": {
+    "x": {
+     "field": "sauc_all",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "calibration_slope",
+     "type": "quantitative"
+    },
+    "shape": {
+     "field": "arm"
+    },
+    "color": {
+     "field": "arm",
+     "scale": {
+      "range": [
+       "#000000",
+       "#E69F00",
+       "#56B4E9",
+       "#009E73",
+       "#F0E442",
+       "#0072B2",
+       "#D55E00",
+       "#CC79A7",
+       "#999999"
+      ]
+     }
+    },
+    "tooltip": [
+     {
+      "field": "arm"
+     },
+     {
+      "field": "sauc_all",
+      "format": ".4f"
+     },
+     {
+      "field": "calibration_slope",
+      "format": ".3f"
+     },
+     {
+      "field": "log_loss",
+      "format": ".3f"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "dx": 8,
+    "align": "left"
+   },
+   "encoding": {
+    "x": {
+     "field": "sauc_all",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "calibration_slope",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "arm"
+    }
+   }
+  }
+ ]
+}

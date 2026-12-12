@@ -1,0 +1,19 @@
+arm,scope,n_rows,share_above_0_99_sample_scale,n_above_0_99_sample_scale,threshold_population_scale,extremes_disclosure
+S,assessment,57708,0.0,0,0.8319327731092435,ok
+A,assessment,57708,0.0,0,0.8319327731092435,ok
+B,assessment,57708,0.0,0,0.8319327731092435,ok
+C,assessment,57708,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)
+Dm,assessment,57708,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)
+Dc,assessment,57708,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)
+D,assessment,57708,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)
+hgb_D,assessment,57708,0.0,0,0.8319327731092435,ok
+mlp_D_s101,assessment,57708,0.02285644971234491,1319,0.8319327731092435,ok
+mlp_D_s202,assessment,57708,0.02909475289387953,1679,0.8319327731092435,ok
+mlp_D_s303,assessment,57708,0.027985721217162265,1615,0.8319327731092435,ok
+S,development,57168,0.0,0,0.8319327731092435,ok
+A,development,57168,0.0,0,0.8319327731092435,ok
+B,development,57168,0.0,0,0.8319327731092435,ok
+C,development,57168,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)
+Dm,development,57168,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)
+Dc,development,57168,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)
+D,development,57168,,,0.8319327731092435,suppressed (P1 cell rule: rows from fewer than 3 articles or fewer than 10 positives or negatives)

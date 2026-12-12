@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apc"
+version = "1.0.0"
+description = "Protocol-locked re-analysis of the Aftenposten click extract (protocol-v1)"
+requires-python = ">=3.13,<3.14"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=2,<3",
+    "scikit-learn>=1.9,<1.10",
+    "torch>=2,<3",
+    "pyyaml>=6",
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# torch comes from the CPU-only index: the PyPI linux/arm64 wheel depends on the CUDA stack.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = [
+    "slow: end-to-end synthetic pipeline runs (minutes)",
+    "realdata: needs APC_DATA_DIR with the private extract",
+]

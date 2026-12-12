@@ -1,0 +1,184 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": "Figure 4. Sensitivity of the primary and key secondary contrasts (exploratory)",
+ "description": "Δcos and Δpers under each prespecified sensitivity analysis and two zero-fit diagnostics, with 95 % paired article-bootstrap intervals where available; Δcos,swap with and without donor activity matching. The proxy-cluster (first-click date) intervals are narrower than the markers. Protocol-locked re-analysis of previously explored data.",
+ "data": {
+  "url": "sensitivity-v1.0.csv",
+  "format": {
+   "type": "csv"
+  }
+ },
+ "config": {
+  "aria": true,
+  "font": "sans-serif",
+  "axis": {
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  }
+ },
+ "transform": [
+  {
+   "filter": {
+    "field": "contrast",
+    "oneOf": [
+     "cos",
+     "pers"
+    ]
+   }
+  },
+  {
+   "filter": {
+    "field": "slice",
+    "oneOf": [
+     "all",
+     "unseen"
+    ]
+   }
+  },
+  {
+   "filter": {
+    "field": "analysis",
+    "oneOf": [
+     "registered",
+     "S-STATIC",
+     "S-FRESH",
+     "S-AVAIL",
+     "S-POP",
+     "S-W30",
+     "S-W120",
+     "S-HOT",
+     "proxy-cluster",
+     "F5 exclusion (post hoc)"
+    ]
+   }
+  }
+ ],
+ "facet": {
+  "column": {
+   "field": "contrast",
+   "type": "nominal",
+   "title": null
+  }
+ },
+ "spec": {
+  "width": 260,
+  "height": {
+   "step": 16
+  },
+  "encoding": {
+   "y": {
+    "field": "analysis",
+    "type": "nominal",
+    "sort": [
+     "registered",
+     "S-STATIC",
+     "S-FRESH",
+     "S-AVAIL",
+     "S-POP",
+     "S-W30",
+     "S-W120",
+     "S-HOT",
+     "proxy-cluster",
+     "F5 exclusion (post hoc)"
+    ],
+    "title": null
+   },
+   "yOffset": {
+    "field": "slice"
+   }
+  },
+  "layer": [
+   {
+    "mark": "rule",
+    "encoding": {
+     "x": {
+      "field": "ci_low",
+      "type": "quantitative",
+      "title": "ΔAUC"
+     },
+     "x2": {
+      "field": "ci_high"
+     },
+     "color": {
+      "field": "slice",
+      "scale": {
+       "domain": [
+        "all",
+        "seen",
+        "unseen"
+       ],
+       "range": [
+        "#0072B2",
+        "#E69F00",
+        "#D55E00"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mark": {
+     "type": "point",
+     "size": 50
+    },
+    "encoding": {
+     "x": {
+      "field": "estimate",
+      "type": "quantitative"
+     },
+     "color": {
+      "field": "slice",
+      "scale": {
+       "domain": [
+        "all",
+        "seen",
+        "unseen"
+       ],
+       "range": [
+        "#0072B2",
+        "#E69F00",
+        "#D55E00"
+       ]
+      }
+     },
+     "shape": {
+      "field": "slice",
+      "scale": {
+       "domain": [
+        "all",
+        "seen",
+        "unseen"
+       ],
+       "range": [
+        "circle",
+        "square",
+        "triangle-up"
+       ]
+      }
+     },
+     "tooltip": [
+      {
+       "field": "analysis"
+      },
+      {
+       "field": "slice"
+      },
+      {
+       "field": "estimate",
+       "format": "+.4f"
+      },
+      {
+       "field": "interval"
+      },
+      {
+       "field": "category"
+      },
+      {
+       "field": "reading"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1460 @@
+{
+ "manifest_version": "1.0",
+ "project": "aftenposten-click-prediction",
+ "base_url": "https://siniukov.com/aftenposten-click-prediction/",
+ "protocol_id": "protocol-v1@4f19dc557cb65a96feaf51bb61349a74cb066393",
+ "canonical_runs": {
+  "20261208T234625Z-4f19dc5-evaluate": true,
+  "20261208T222215Z-4f19dc5-assess": true,
+  "20261209T005733Z-4f19dc5-sensitivity": true
+ },
+ "status": "local; not published (publication needs a separate owner decision)",
+ "files": [
+  {
+   "file_name": "paired-gains-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/paired-gains-v1.0.csv",
+   "sha256": "2590afe3971c1f67481d1ed9b67d69a536499925963b39c28536cf32919afe26",
+   "bytes": 68869,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 208,
+   "columns": [
+    {
+     "name": "contrast",
+     "type": "string",
+     "unit": "",
+     "description": "Contrast key of protocol 1.4"
+    },
+    {
+     "name": "definition",
+     "type": "string",
+     "unit": "",
+     "description": "Contrast definition"
+    },
+    {
+     "name": "family",
+     "type": "string",
+     "unit": "",
+     "description": "Model family"
+    },
+    {
+     "name": "slice",
+     "type": "string",
+     "unit": "",
+     "description": "Row subset (all/seen/unseen/...)"
+    },
+    {
+     "name": "estimate",
+     "type": "number",
+     "unit": "ΔAUC",
+     "description": "Point estimate (window-stratified ROC AUC difference)"
+    },
+    {
+     "name": "ci_low",
+     "type": "number",
+     "unit": "",
+     "description": "2.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "ci_high",
+     "type": "number",
+     "unit": "",
+     "description": "97.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "se",
+     "type": "number",
+     "unit": "",
+     "description": "Bootstrap SD"
+    },
+    {
+     "name": "share_le_0",
+     "type": "number",
+     "unit": "share",
+     "description": "Share of bootstrap replicates ≤ 0"
+    },
+    {
+     "name": "dropped",
+     "type": "integer",
+     "unit": "replicates",
+     "description": "Replicates without pairs"
+    },
+    {
+     "name": "n_rows",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Rows"
+    },
+    {
+     "name": "n_pos",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Positive rows"
+    },
+    {
+     "name": "n_neg",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Retained negative rows"
+    },
+    {
+     "name": "n_articles",
+     "type": "integer",
+     "unit": "articles",
+     "description": "Distinct articles (bootstrap clusters)"
+    },
+    {
+     "name": "B",
+     "type": "integer",
+     "unit": "",
+     "description": "Bootstrap replicates"
+    },
+    {
+     "name": "seed",
+     "type": "integer",
+     "unit": "",
+     "description": "Bootstrap seed"
+    },
+    {
+     "name": "label",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "interpretation",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "identity_fallback_rate",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sparse_flag",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, suppressed under the P1 cell rule, or which values are withheld and why"
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "unit": "",
+     "description": "Run that produced the numbers"
+    },
+    {
+     "name": "config_ids",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "result_label",
+     "type": "",
+     "unit": "",
+     "description": ""
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "arm-metrics-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/arm-metrics-v1.0.csv",
+   "sha256": "7ea183cb4d845387771cce5ae72e1e680ede7ec6907edaa96d4133b8f2be64a3",
+   "bytes": 6227,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 17,
+   "columns": [
+    {
+     "name": "arm",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "family",
+     "type": "string",
+     "unit": "",
+     "description": "Model family"
+    },
+    {
+     "name": "winner_alias",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_all",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_all_ci_low",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_all_ci_high",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_seen",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_seen_ci_low",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_seen_ci_high",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_unseen",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_unseen_ci_low",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sauc_unseen_ci_high",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "log_loss",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "brier",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "calibration_intercept",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "calibration_slope",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "ap_population",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "ap_sample",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "base_rate_population",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "share_above_0_99_sample_scale",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "n_above_0_99_sample_scale",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "threshold_population_scale",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "extremes_disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, or suppressed under the P1 cell rule"
+    },
+    {
+     "name": "metrics_disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, or which population metric is withheld and why"
+    },
+    {
+     "name": "config_ids",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "unit": "",
+     "description": "Run that produced the numbers"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "prediction-extremes-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/prediction-extremes-v1.0.csv",
+   "sha256": "722ef6ef587a3d058a46826049dce6f2c74de90aa5042bdc77f90eb3bb1208e1",
+   "bytes": 1802,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 18,
+   "columns": [
+    {
+     "name": "arm",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "scope",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "n_rows",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Rows"
+    },
+    {
+     "name": "share_above_0_99_sample_scale",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "n_above_0_99_sample_scale",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "threshold_population_scale",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "extremes_disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, or suppressed under the P1 cell rule"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "window-deltas-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/window-deltas-v1.0.csv",
+   "sha256": "3f2d30b63c94a353279f4260dbd51dd59648d9c8446ecea4871326138221c688",
+   "bytes": 5418,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 22,
+   "columns": [
+    {
+     "name": "contrast",
+     "type": "string",
+     "unit": "",
+     "description": "Contrast key of protocol 1.4"
+    },
+    {
+     "name": "window",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "role",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "start_utc",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "end_utc",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "auc_a",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "auc_b",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "delta",
+     "type": "number",
+     "unit": "ΔAUC",
+     "description": "Point estimate"
+    },
+    {
+     "name": "ci_low",
+     "type": "number",
+     "unit": "",
+     "description": "2.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "ci_high",
+     "type": "number",
+     "unit": "",
+     "description": "97.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "n_pos",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Positive rows"
+    },
+    {
+     "name": "n_neg",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Retained negative rows"
+    },
+    {
+     "name": "n_articles",
+     "type": "integer",
+     "unit": "articles",
+     "description": "Distinct articles (bootstrap clusters)"
+    },
+    {
+     "name": "pair_weight",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "sparse_flag",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, suppressed under the P1 cell rule, or which values are withheld and why"
+    },
+    {
+     "name": "B",
+     "type": "integer",
+     "unit": "",
+     "description": "Bootstrap replicates"
+    },
+    {
+     "name": "seed",
+     "type": "integer",
+     "unit": "",
+     "description": "Bootstrap seed"
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "unit": "",
+     "description": "Run that produced the numbers"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "calibration-bins-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/calibration-bins-v1.0.csv",
+   "sha256": "7d2a42d0eb00400f32a15fdb5cc7149cbc3e0a9a92c5c687ebf0d0f85c0c61ab",
+   "bytes": 12024,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 50,
+   "columns": [
+    {
+     "name": "arm",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "arm_resolved",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "bin",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "p_low",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "p_high",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "mean_pred",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "obs_rate",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "ci_low",
+     "type": "number",
+     "unit": "",
+     "description": "2.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "ci_high",
+     "type": "number",
+     "unit": "",
+     "description": "97.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "weight_sum",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "n_rows",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Rows"
+    },
+    {
+     "name": "n_pos",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Positive rows"
+    },
+    {
+     "name": "n_neg",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Retained negative rows"
+    },
+    {
+     "name": "n_articles",
+     "type": "integer",
+     "unit": "articles",
+     "description": "Distinct articles (bootstrap clusters)"
+    },
+    {
+     "name": "scale",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, suppressed under the P1 cell rule, or which values are withheld and why"
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "unit": "",
+     "description": "Run that produced the numbers"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "split-timeline-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/split-timeline-v1.0.csv",
+   "sha256": "47b03e75543cf1af30c549b84ae7863974ed278d79a9d82a051711b93d81ce0c",
+   "bytes": 1899,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 15,
+   "columns": [
+    {
+     "name": "articles",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "block",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "closed_end",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "closes_utc",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "end_utc",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "fold1",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "fold2",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "fold3",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "negatives",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "positives",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "rows",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "start_utc",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "unseen_rows",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "window1",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "window2",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "window3",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "window4",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "window5",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "window6",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, suppressed under the P1 cell rule, or which values are withheld and why"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "split-origins-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/split-origins-v1.0.csv",
+   "sha256": "0478b985f990da6578451010de952bc3392210a8b1f7db4edd042bf9309b40c8",
+   "bytes": 865,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 9,
+   "columns": [
+    {
+     "name": "fit_first_block",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "fit_last_block",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "fit_rows",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "fit_rows_label_horizon",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "gap_block",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "origin_utc",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "role",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "scored_articles",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "scored_block",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "scored_positives",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "scored_rows",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "unseen_rows",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, suppressed under the P1 cell rule, or which values are withheld and why"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "sensitivity-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/sensitivity-v1.0.csv",
+   "sha256": "ce43df4276d5b399ec1261df28aeaa9709d0f9aee683e107fdee58a3f0d78268",
+   "bytes": 43591,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 136,
+   "columns": [
+    {
+     "name": "analysis",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "contrast",
+     "type": "string",
+     "unit": "",
+     "description": "Contrast key of protocol 1.4"
+    },
+    {
+     "name": "slice",
+     "type": "string",
+     "unit": "",
+     "description": "Row subset (all/seen/unseen/...)"
+    },
+    {
+     "name": "estimate",
+     "type": "number",
+     "unit": "ΔAUC",
+     "description": "Point estimate (window-stratified ROC AUC difference)"
+    },
+    {
+     "name": "ci_low",
+     "type": "number",
+     "unit": "",
+     "description": "2.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "ci_high",
+     "type": "number",
+     "unit": "",
+     "description": "97.5th percentile, paired bootstrap"
+    },
+    {
+     "name": "se",
+     "type": "number",
+     "unit": "",
+     "description": "Bootstrap SD"
+    },
+    {
+     "name": "share_le_0",
+     "type": "number",
+     "unit": "share",
+     "description": "Share of bootstrap replicates ≤ 0"
+    },
+    {
+     "name": "dropped",
+     "type": "integer",
+     "unit": "replicates",
+     "description": "Replicates without pairs"
+    },
+    {
+     "name": "B",
+     "type": "integer",
+     "unit": "",
+     "description": "Bootstrap replicates"
+    },
+    {
+     "name": "seed",
+     "type": "integer",
+     "unit": "",
+     "description": "Bootstrap seed"
+    },
+    {
+     "name": "interval",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "category",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "registered_estimate",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "registered_category",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "shift",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "reading",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "n_rows",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Rows"
+    },
+    {
+     "name": "n_pos",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Positive rows"
+    },
+    {
+     "name": "n_neg",
+     "type": "integer",
+     "unit": "rows",
+     "description": "Retained negative rows"
+    },
+    {
+     "name": "n_articles",
+     "type": "integer",
+     "unit": "articles",
+     "description": "Distinct articles (bootstrap clusters)"
+    },
+    {
+     "name": "label",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "note",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "disclosure",
+     "type": "string",
+     "unit": "",
+     "description": "ok, suppressed under the P1 cell rule, or which values are withheld and why"
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "unit": "",
+     "description": "Run that produced the numbers"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  },
+  {
+   "file_name": "sensitivity-fits-v1.0.csv",
+   "url": "https://siniukov.com/aftenposten-click-prediction/sensitivity-fits-v1.0.csv",
+   "sha256": "f510c626f30e394285633887dbed2985d5cfbfa9e325a8f447b3dbe0a0aa2215",
+   "bytes": 764,
+   "media_type": "text/csv",
+   "created_utc": "2026-12-09T03:23:15+00:00",
+   "run_id": [
+    "20261208T222215Z-4f19dc5-assess",
+    "20261208T234625Z-4f19dc5-evaluate",
+    "20261209T005733Z-4f19dc5-sensitivity"
+   ],
+   "config_ids": [
+    "hgb-C-f7289e26",
+    "hgb-D-de7bfc95",
+    "hgb-Dc-3466b0bb",
+    "hgb-Dm-d8a9c5b9",
+    "lr-A-cbf1ca4f",
+    "lr-B-984e1417",
+    "lr-C-c5627307",
+    "lr-D-d67a187e",
+    "lr-Dc-f5632518",
+    "lr-Dc_sh-3eee5322",
+    "lr-Dc_sh-549c2396",
+    "lr-Dc_sh-6888109f",
+    "lr-Dc_sh-c7b8a0b4",
+    "lr-Dc_sh-ff226058",
+    "lr-Dm-b508634f",
+    "lr-Dsh-2695ddef",
+    "lr-Dsh-6ac230de",
+    "lr-Dsh-8e2337e6",
+    "lr-Dsh-92632169",
+    "lr-Dsh-f3e25e09",
+    "lr-S-ceca1c8b",
+    "mlp-D-39b65164",
+    "mlp-D-60a3f5a1",
+    "mlp-D-ec63eafb"
+   ],
+   "split_id": "splits-v1@c267383551c3b0d41721917b22860ba3a74b4075e895ba7d59b11bfe5f1aeb64",
+   "data_id": "48fe78e78aef8cb0a3e473c8dc67d12ffdbb319cd74e0ce3214a22137bd62e79",
+   "rows": 9,
+   "columns": [
+    {
+     "name": "analysis",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "planned_new_fits",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "new_fits",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "reproductions",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "failed",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "convergence_warnings",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "retried",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "hash_mismatch",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "max_n_iter",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "seconds",
+     "type": "",
+     "unit": "",
+     "description": ""
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "unit": "",
+     "description": "Run that produced the numbers"
+    }
+   ],
+   "release_class": "P1",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "date": ""
+   },
+   "license": "",
+   "notes": "protocol-locked re-analysis of previously explored data"
+  }
+ ]
+}

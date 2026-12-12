@@ -1,0 +1,39 @@
+# Citation metadata (https://citation-file-format.github.io/). date-released is the first public GitHub release of
+# the repository (version 1.0.0). The software licence (MIT) is separate from the CC BY 4.0
+# licence of the aggregate results, figures, documentation and report (docs/rights.md).
+cff-version: 1.2.0
+message: "If you use this code or the aggregate results, please cite them as below."
+type: software
+title: "Does reader–article topical alignment add click signal? A protocol-locked re-analysis of previously explored Aftenposten click data"
+authors:
+  - family-names: Siniukov
+    given-names: Dmytro
+    email: dmytro@siniukov.com
+version: "1.0.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/dsiniukov/aftenposten-click-prediction"
+license: MIT
+abstract: >-
+  Protocol-locked re-analysis of a single surviving 30-hour extract (1–2 November 2018) of Aftenposten front-page
+  teaser impressions by logged-in readers. Under a protocol frozen before any new model was fitted, adding two
+  cosine similarities between the article's topic vector and the reader's recent and older topic profiles to an
+  L2 logistic regression with context, popularity, content and reader-activity features raises window-stratified
+  ROC AUC by +0.0225 (95 % paired article-bootstrap interval +0.0114 to +0.0398) on the evening and night assessment
+  windows. Code, synthetic end-to-end pipeline and disclosure-reviewed aggregate results (data release v1.0).
+keywords:
+  - recommender systems
+  - click prediction
+  - news recommendation
+  - personalization
+  - reproducible research
+  - preregistration
+references:
+  - type: data
+    title: "Aftenposten click prediction: aggregate results, data release v1.0"
+    authors:
+      - family-names: Siniukov
+        given-names: Dmytro
+    version: "1.0"
+    license: CC-BY-4.0
+    url: "https://www.siniukov.com/aftenposten-click-prediction/aftenposten-click-prediction-aggregates-v1.0.zip"
+    notes: "Planned citation address; valid once the release is published."

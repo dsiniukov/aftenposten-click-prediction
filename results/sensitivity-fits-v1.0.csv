@@ -1,0 +1,10 @@
+analysis,planned_new_fits,new_fits,reproductions,failed,convergence_warnings,retried,hash_mismatch,max_n_iter,seconds,run_id
+S-STATIC,0,0,17,0,0,0,0,404,688.0,20261209T005733Z-4f19dc5-sensitivity
+S-FRESH,4,4,20,0,0,0,0,443,1217.5,20261209T005733Z-4f19dc5-sensitivity
+S-AVAIL,24,24,0,0,0,0,0,541,1392.9,20261209T005733Z-4f19dc5-sensitivity
+S-POP,24,24,0,0,0,0,0,308,702.4,20261209T005733Z-4f19dc5-sensitivity
+S-W30,24,24,0,0,0,0,0,466,1044.3,20261209T005733Z-4f19dc5-sensitivity
+S-W120,24,24,0,0,0,0,0,490,1090.2,20261209T005733Z-4f19dc5-sensitivity
+S-HOT,24,24,0,0,0,0,0,436,1036.4,20261209T005733Z-4f19dc5-sensitivity
+S-MATCH,30,30,0,0,0,0,0,463,1064.6,20261209T005733Z-4f19dc5-sensitivity
+total,154,154,37,0,0,0,0,541,8236.3,20261209T005733Z-4f19dc5-sensitivity

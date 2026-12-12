@@ -1,0 +1,221 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": "Figure 2. Paired gains from reader features (window-stratified ΔAUC)",
+ "description": "Forest plot of paired differences in window-stratified ROC AUC with 95 % paired article-bootstrap intervals for all, seen and unseen articles; the shaded band marks the ±0.005 research threshold. Profile-derived inputs, including the cosines, use article vectors from the later cache (U13): reader profiles are historical reconstructions, not view-time values. Protocol-locked re-analysis of previously explored data.",
+ "data": {
+  "url": "paired-gains-v1.0.csv",
+  "format": {
+   "type": "csv"
+  }
+ },
+ "config": {
+  "aria": true,
+  "font": "sans-serif",
+  "axis": {
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  }
+ },
+ "transform": [
+  {
+   "filter": {
+    "field": "family",
+    "equal": "lr"
+   }
+  },
+  {
+   "filter": {
+    "field": "slice",
+    "oneOf": [
+     "all",
+     "seen",
+     "unseen"
+    ]
+   }
+  },
+  {
+   "filter": {
+    "field": "contrast",
+    "oneOf": [
+     "cos",
+     "pers",
+     "cos_swap",
+     "swap",
+     "meta",
+     "prof",
+     "cap",
+     "ctx",
+     "pop",
+     "content"
+    ]
+   }
+  }
+ ],
+ "width": 420,
+ "height": {
+  "step": 14
+ },
+ "encoding": {
+  "y": {
+   "field": "contrast",
+   "type": "nominal",
+   "sort": [
+    "cos",
+    "pers",
+    "cos_swap",
+    "swap",
+    "meta",
+    "prof",
+    "cap",
+    "ctx",
+    "pop",
+    "content"
+   ],
+   "title": null
+  },
+  "yOffset": {
+   "field": "slice",
+   "sort": [
+    "all",
+    "seen",
+    "unseen"
+   ]
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "lo": -0.005,
+      "hi": 0.005
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "color": "#e6e6e6",
+    "aria": false
+   },
+   "encoding": {
+    "x": {
+     "field": "lo",
+     "type": "quantitative"
+    },
+    "x2": {
+     "field": "hi"
+    },
+    "y": null,
+    "yOffset": null
+   }
+  },
+  {
+   "mark": {
+    "type": "rule"
+   },
+   "encoding": {
+    "x": {
+     "field": "ci_low",
+     "type": "quantitative",
+     "title": "ΔAUC, paired on the same impressions"
+    },
+    "x2": {
+     "field": "ci_high"
+    },
+    "color": {
+     "field": "slice",
+     "scale": {
+      "domain": [
+       "all",
+       "seen",
+       "unseen"
+      ],
+      "range": [
+       "#0072B2",
+       "#E69F00",
+       "#D55E00"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 60
+   },
+   "encoding": {
+    "x": {
+     "field": "estimate",
+     "type": "quantitative"
+    },
+    "color": {
+     "field": "slice",
+     "scale": {
+      "domain": [
+       "all",
+       "seen",
+       "unseen"
+      ],
+      "range": [
+       "#0072B2",
+       "#E69F00",
+       "#D55E00"
+      ]
+     },
+     "title": "Articles"
+    },
+    "shape": {
+     "field": "slice",
+     "scale": {
+      "domain": [
+       "all",
+       "seen",
+       "unseen"
+      ],
+      "range": [
+       "circle",
+       "square",
+       "triangle-up"
+      ]
+     },
+     "title": "Articles"
+    },
+    "description": {
+     "field": "contrast"
+    },
+    "tooltip": [
+     {
+      "field": "definition"
+     },
+     {
+      "field": "slice"
+     },
+     {
+      "field": "estimate",
+      "format": "+.4f"
+     },
+     {
+      "field": "ci_low",
+      "format": "+.4f"
+     },
+     {
+      "field": "ci_high",
+      "format": "+.4f"
+     },
+     {
+      "field": "n_rows",
+      "format": ","
+     },
+     {
+      "field": "n_articles"
+     },
+     {
+      "field": "interpretation"
+     }
+    ]
+   }
+  }
+ ]
+}
