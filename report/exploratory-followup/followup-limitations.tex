@@ -1,0 +1,19 @@
+% Limitations of the exploratory follow-up. Reusable (itemize only).
+\begin{itemize}
+\item \textbf{Previously explored hours.} The follow-up uses only the development hours, which the earlier analyses and
+  the registered model selection had used. V3 in particular selected the registered models. It is a sensitivity
+  check of the follow-up's own choices, not a held-out test.
+\item \textbf{One two-hour evaluation window.} V3 is a single afternoon window with
+  \fuVthreeArticles{} articles. Its intervals reflect article sampling within that window, not variation between
+  windows or days, and every model scored lower there than on the tuning windows.
+\item \textbf{The same data limits as the registered study}: sampled negatives and the eligibility filter, reader
+  profiles reconstructed from the later article snapshot (U13), and the collector's label lookahead to 18:05 for
+  block b8. Text features were not tried: no time-valid article text survives, only the topic model.
+\item \textbf{A bounded search.} Small grids, three seeds, one capacity comparison and one clipping variant, chosen in
+  the plan before any score. Other architectures, longer schedules, regularization or input encodings were not
+  tried. HGB on DI was selected at the last checkpoint of its grid.
+\item \textbf{Many contrasts on one window.} One primary and ten secondary comparisons, without multiplicity
+  correction. Only the primary comparison is read; the secondary ones describe.
+\item \textbf{No causal, production or deep-learning claims.} The results concern offline ranking within sampled
+  windows of one newspaper on one day. They say nothing about online click-through or about networks in general.
+\end{itemize}

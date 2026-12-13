@@ -1,0 +1,4 @@
+fold,role,scored_block,fit_blocks,fit_rows,scored_rows,scored_positives,scored_negatives,scored_articles,unseen_articles,unseen_positives
+V1,tuning,b6,b1-b4,52887,17390,7107,10283,143,17,3063
+V2,tuning,b7,b1-b5,70247,21843,9527,12316,155,28,5811
+V3,evaluation (once),b8,b1-b6,87637,17935,7266,10669,169,31,3922

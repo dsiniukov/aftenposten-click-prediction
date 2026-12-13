@@ -1,0 +1,88 @@
+# Exploratory follow-up on previously explored development data (December 2026). NOT part of protocol-v1.
+# Plan: docs/followup/experiment-plan-2026-12-13.md (written 2026-12-13, before any follow-up score existed).
+# Changes after the plan date are logged in that document's change log with date and reason, before re-running.
+followup_id: followup-2026-12
+base_protocol_config: protocol_v1.yaml      # all protocol-v1 constants (time, data, features, grids) are reused
+plan_date: "2026-12-13"
+
+data:
+  cutoff_utc: "2018-11-01T18:00:00Z"        # start of b9; decoding stops at the first record at or after it
+  allowed_blocks: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+folds:
+  tuning: [1, 2]                            # V1 = b6, V2 = b7 (protocol-v1 fold specs, fitting rule R1)
+  evaluation: 3                             # V3 = b8, scored once with the frozen comparison set
+
+features:
+  popularity_horizons_seconds: [600, 1800]  # simultaneous with the registered 3600 s count
+  trend_definition: "n10/10 - (n30 - n10)/20 resolved clicks per minute"
+
+feature_sets:                               # protocol-v1 groups plus the two follow-up groups
+  D:   [slot, context, popularity, topic, activity, shape, cosine, profile]
+  DP:  [slot, context, popularity, pop_extra, topic, activity, shape, cosine, profile]
+  DI:  [slot, context, popularity, topic, activity, shape, cosine, profile, interaction]
+  DPI: [slot, context, popularity, pop_extra, topic, activity, shape, cosine, profile, interaction]
+
+families:
+  lr:  {arms: [D], grid: protocol}                       # C in {0.01, 0.1, 1, 10}
+  hgb: {arms: [D, DP, DI, DPI], grid: protocol}          # 8 configurations x protocol checkpoints
+  mlp: {arms: [D, DPI], grid: protocol}                  # 8 configurations x epochs {1,2,3,5,8,12,20,30}, 3 seeds
+  ianet:
+    arms: [DP]
+    proj_dim: [16, 32]
+    head: [[64], [64, 32]]
+    learning_rate: [0.001, 0.0003]
+    dropout: 0.2
+    weight_decay: 1.0e-5
+    epochs: 20
+    checkpoints: [1, 2, 3, 5, 8, 12, 20]
+    batch_size: 512
+    seeds: [101, 202, 303]
+    threads: 4
+
+variants:                                   # fixed after selection; never used to choose anything
+  ianet_wide: {width_factor: 4}             # controlled capacity comparison: proj_dim and every head width x 4
+  ianet_clip: {clip: 5.0}                   # F5-motivated: standardized inputs clipped to [-5, 5] (fold-local scaling)
+
+selection:
+  objective: "pooled pair-weighted sAUC over V1 and V2 (strata = blocks b6, b7); networks: mean over seeds"
+  eps_cfg: 0.002                            # cheapest candidate within 0.002 of the family-and-arm best
+  complexity_order:
+    lr: "smaller C"
+    hgb: "fewer leaves, larger min_samples_leaf, larger learning rate, fewer iterations (protocol 7.1)"
+    mlp: "protocol 7.1"
+    ianet: "smaller proj_dim, fewer head layers, learning rate 1e-3 before 3e-4, fewer epochs"
+  exact_ties: "earlier candidate in complexity order"
+
+comparisons:                                # value = sAUC_V3(first) - sAUC_V3(second); networks: mean of per-seed sAUC
+  primary: [ianet_DP, hgb_D]
+  secondary:
+    feat_pop_hgb: [hgb_DP, hgb_D]
+    feat_ix_hgb: [hgb_DI, hgb_D]
+    feat_both_hgb: [hgb_DPI, hgb_D]
+    arch_vs_hgb_matched: [ianet_DP, hgb_DPI]
+    arch_vs_mlp_matched: [ianet_DP, mlp_DPI]
+    mlp_vs_hgb: [mlp_D, hgb_D]
+    feat_both_mlp: [mlp_DPI, mlp_D]
+    capacity: [ianet_wide, ianet_DP]
+    clip: [ianet_clip, ianet_DP]
+    lr_vs_hgb: [lr_D, hgb_D]
+
+bootstrap:
+  B: 2000
+  seed: 20261213
+  cluster: article                          # (created, published) key; one stratum (b8)
+
+learning_curve:                             # descriptive, V1 and V2 only, frozen configurations
+  recent_fit_blocks: [1, 2, 3, all]         # most recent k blocks of each fold's fitting set
+  models: [hgb_D, mlp_D, ianet_DP]
+
+budget:
+  wall_hours: 6
+  docker_cpus: 8
+  cut_order: [learning_curve, ianet_clip, ianet_wide, mlp_DPI]   # dropped in this order if the pilot projects overrun
+
+disclosure:
+  min_positives: 10
+  min_negatives: 10
+  min_articles: 3

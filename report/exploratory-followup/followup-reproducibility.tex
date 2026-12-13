@@ -1,0 +1,11 @@
+% Reproducibility of the exploratory follow-up (standalone report).
+The follow-up can be rerun only by holders of the study data. Its code is the package \nolinkurl{apc.followup}, with a
+restricted loader that reads no field other than the view time of any row at or after the start of block b9. The
+configuration is \nolinkurl{configs/followup_2026-12.yaml} and the dated plan
+\nolinkurl{docs/followup/experiment-plan-2026-12-13.md}. It runs in the pinned image of the v1 release without network
+access (\nolinkurl{scripts/followup-docker.sh} with the stages \texttt{audit}, \texttt{reconstruct}, \texttt{pilot},
+\texttt{tune}, \texttt{curve}, \texttt{evaluate} and \texttt{analyse}), in \fuComputeHours{} hours of local compute
+over \fuComputeRuns{} runs. The \texttt{reconstruct} stage also needs the stored protocol-v1 development fits, which
+are not published. The aggregate tables in \nolinkurl{report/exploratory-followup/tables/} pass the disclosure rules of
+the v1 release. The figures and every follow-up number of this draft are generated from those tables; the synthetic
+tests in \nolinkurl{tests/test_followup.py} run without the data.

@@ -1,0 +1,80 @@
+% Exploratory follow-up (December 2026): question, data boundary and methods. Reusable: the host document defines
+% \fusubsection and \fuparagraph (this report: \subsection / \paragraph)
+% and inputs generated/followup-numbers.tex. No number is typed here except design constants of the follow-up plan.
+
+\fusubsection{Question and status}
+
+The registered study asked whether two reader--article cosines add click signal. A natural next question is whether
+the click signal can be ranked better: by richer time-aware popularity, by explicit topical interactions between the
+article and the reader's profiles, or by a feed-forward network built to learn such interactions. This follow-up asks
+whether these additions improve within-window ranking over competitive gradient-boosting (HGB) and plain network
+(MLP) baselines, and what performance across time, random seeds and training sizes says about the value of more
+network capacity.
+
+The follow-up is \textbf{exploratory}. It uses only the development hours (02:05--18:00 UTC), which had been
+explored before; it is not a new independent test, not a retrospective preregistration, and it changes no registered
+estimate. Its plan, configuration and hashes were written on 13 December 2026 before any follow-up model was scored.
+The registered assessment windows (18:00--06:00 UTC) are not used in any way.
+
+\fusubsection{Data boundary}
+
+A separate input path decodes the extract only up to the start of block b9 (18:00:00 UTC). It reads the view time of
+each record first and stops at the first record at or after the cutoff, so no assessment-block label, weight or input
+is ever held in memory; a view at exactly 18:00:00 belongs to b9 and is excluded with its duplicate. Every follow-up
+feature is computed on the development rows only; synthetic tests confirm that development features are unchanged
+when assessment labels are altered. One lookahead remains and is documented rather than removed: the labels and
+eligibility of block b8 were settled by the collector with clicks up to 18:05, the closing time of its batch. Reader
+profiles still come from the later article snapshot (U13). The runs read the original extract; the published code
+applies the same rule to the public input layout, reading the view times only up to the first view at or after the
+cutoff and every other column only for the rows before it.
+
+\fuparagraph{Checking the starting point.} Before any new model was fitted, the registered logistic regression,
+gradient boosting and network configurations on D were refitted on the first two development folds from this
+restricted input. All sixteen fits reproduce the stored protocol-v1 predictions exactly.
+
+\fusubsection{Folds}
+
+The follow-up keeps the protocol's three development folds and its fitting rule (closed batches only, one gap block
+before each origin). V1 (block b6, 12:00--14:00) and V2 (b7, 14:00--16:00) are used for all tuning. V3 (b8,
+16:00--18:00), with fitting blocks b1--b6, is scored once, after every configuration has been frozen, and is kept out
+of early stopping, preprocessing, feature choices and debugging. V3 is not fresh: the registered study selected its
+models on it, and earlier analyses fitted on it.
+
+\fusubsection{Feature sets and models}
+
+\fuparagraph{Feature sets.} \textbf{D} is the registered full set. \textbf{DP} adds three past-only popularity
+inputs: the number of resolved clicks on the article in the last 10 and in the last 30 minutes (each lagged
+300\,s, as the registered 60-minute count) and a trend, the click rate of the last 10 minutes minus that of the
+preceding 20. They are used together with the registered 60-minute count, unlike the earlier sensitivity check that
+replaced it with a 30-minute window. They count clicks only: an impression denominator would need negatives of a batch
+that has not closed. \textbf{DI} adds the element-wise products of the article topic vector with the older and with
+the recent profile (two 100-dimensional blocks, missing when the profile is missing). \textbf{DPI} adds both.
+
+\fuparagraph{Model families.} L2 logistic regression (LR) on D; HGB on D, DP, DI and DPI; the plain MLP on D and DPI,
+with the registered grids; and an interaction-aware network (IANet) on DP. IANet projects the article vector and each
+profile separately into a shared $k$-dimensional space, multiplies the article projection with each profile projection
+(masked when the profile is missing) and passes the projections, the products and all other inputs to a small head.
+Its grid crosses $k \in \{16, 32\}$, a head of one (64) or two (64, 32) layers and two learning rates, with dropout
+0.2 and weight decay $10^{-5}$. IANet sees the same raw inputs as DP; its learned products are functions of those
+inputs, so it is matched in information to DPI. Every model is trained unweighted on the sampled data; iteration and
+epoch counts are chosen on V1 and V2 like the other hyperparameters. Networks use three fixed seeds (101, 202, 303).
+
+\fuparagraph{Selection and fixed variants.} Within each family and feature set, the cheapest configuration within
+0.002 of the best pooled window AUC on V1 and V2 is selected (networks: mean over seeds). Hyperparameters that the
+registered study selected with V3 are not imported. Two variants were fixed before V3 and never used to choose
+anything: \emph{IANet wide}, the selected IANet with the projection size and every head width multiplied by four (a
+controlled capacity comparison), and \emph{IANet clip}, the selected IANet with standardized inputs clipped to
+$[-5, 5]$ after fold-local scaling, motivated by finding F5.
+
+\fusubsection{Comparisons and uncertainty}
+
+The primary exploratory comparison is the window AUC on V3 of the selected IANet (mean of its three per-seed values)
+minus that of HGB on D tuned on the same folds. Ten secondary contrasts were fixed with it: the HGB feature gains
+(DP, DI and DPI minus D), IANet against feature-matched HGB DPI and MLP DPI, MLP D against HGB D, MLP DPI against MLP
+D, the capacity and clipping variants against IANet, and LR D against HGB D. Intervals are 95\,\% percentile
+intervals of a paired bootstrap that resamples articles (B~=~2000, one common resample for all models). V3 is a single
+two-hour window, so its AUC is an ordinary AUC on that window, and the interval reflects article sampling within it,
+not variation between windows or days. The spread of the three per-seed estimates is reported separately from the
+bootstrap interval. The protocol's reading rules and its $\pm0.005$ research threshold are used as context only. With
+one primary comparison and ten secondary ones, no secondary contrast is promoted, and an inconclusive interval is
+not read as equivalence.

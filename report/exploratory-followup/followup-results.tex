@@ -1,0 +1,170 @@
+% Exploratory follow-up: results. Every result number is a \fu... macro (generated/followup-numbers.tex).
+% Reusable: the host defines \fusubsection and \fuparagraph.
+
+\fusubsection{Results}
+
+\fuparagraph{Starting point and support.} V3 holds \fuVthreeRows{} impressions with \fuVthreePositives{} clicks on
+\fuVthreeArticles{} articles; \fuVthreeUnseenArticles{} articles, with \fuVthreeUnseenPositives{} clicks, have no row
+in its fitting blocks, enough for the protocol's unseen-article slice. All \fuBootB{} bootstrap resamples were valid
+(\fuBootInvalid{} invalid draws). Table~\ref{tab:fu-models} lists every model with its tuning score on V1 and V2 and its
+single V3 score; Table~\ref{tab:fu-contrasts} and Figure~\ref{fig:fu-gains} give the paired comparisons. These V3 values
+are new fits with configurations chosen on V1 and V2 only. They cannot be compared with the registered assessment
+results of the earlier sections, which come from other windows, or with the registered development values, which used
+V3 for selection.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Models of the exploratory follow-up. Tuning: window AUC pooled over V1 (b6) and V2 (b7), on which every
+configuration was chosen. V3: window AUC on b8, scored once after the freeze, with 95\,\% article-bootstrap interval;
+networks: mean of three seeds, with the range over seeds. Unseen: V3 articles without fitting rows. Parameters:
+trainable weights of one network.}
+\label{tab:fu-models}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrlrr}
+\toprule
+Model & Set & Parameters & Tuning & V3 (95\,\% interval) & V3 seed range & V3 unseen\\
+\midrule
+LR & D & -- & \fuLrDTune & \fuLrDVthree{} \fuLrDVthreeCI & -- & \fuLrDUnseen\\
+HGB & D & -- & \fuHgbDTune & \fuHgbDVthree{} \fuHgbDVthreeCI & -- & \fuHgbDUnseen\\
+HGB & DP & -- & \fuHgbDPTune & \fuHgbDPVthree{} \fuHgbDPVthreeCI & -- & \fuHgbDPUnseen\\
+HGB & DI & -- & \fuHgbDITune & \fuHgbDIVthree{} \fuHgbDIVthreeCI & -- & \fuHgbDIUnseen\\
+HGB & DPI & -- & \fuHgbDPITune & \fuHgbDPIVthree{} \fuHgbDPIVthreeCI & -- & \fuHgbDPIUnseen\\
+MLP & D & \fuMlpDParams & \fuMlpDTune & \fuMlpDVthree{} \fuMlpDVthreeCI & \fuMlpDSeedRange & \fuMlpDUnseen\\
+MLP & DPI & \fuMlpDPIParams & \fuMlpDPITune & \fuMlpDPIVthree{} \fuMlpDPIVthreeCI & \fuMlpDPISeedRange &
+  \fuMlpDPIUnseen\\
+IANet & DP & \fuIanetParams & \fuIanetTune & \fuIanetVthree{} \fuIanetVthreeCI & \fuIanetSeedRange & \fuIanetUnseen\\
+\addlinespace
+IANet wide ($\times4$) & DP & \fuIanetWideParams & \fuIanetWideTune & \fuIanetWideVthree{} \fuIanetWideVthreeCI &
+  \fuIanetWideSeedRange & \fuIanetWideUnseen\\
+IANet clip ($\pm5$) & DP & \fuIanetClipParams & \fuIanetClipTune & \fuIanetClipVthree{} \fuIanetClipVthreeCI &
+  \fuIanetClipSeedRange & \fuIanetClipUnseen\\
+\bottomrule
+\end{tabular}}
+
+\smallskip\raggedright\footnotesize Selected on V1 and V2: LR \fuLrDSelected; HGB D \fuHgbDSelected; HGB DP
+\fuHgbDPSelected; HGB DI \fuHgbDISelected{} (the last checkpoint of the grid); HGB DPI \fuHgbDPISelected; MLP D
+\fuMlpDSelected; MLP DPI \fuMlpDPISelected; IANet \fuIanetSelected. The wide and clipped IANet variants were fixed
+from the selected IANet before V3 and were never used to choose anything.
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Paired differences in window AUC on V3 (b8), 95\,\% paired article-bootstrap intervals with one common set of
+\fuBootB{} resamples. The reading applies the protocol's rules and $\pm0.005$ threshold as context; with one primary
+and ten secondary contrasts, no secondary contrast is promoted.}
+\label{tab:fu-contrasts}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrlr}
+\toprule
+Contrast & All articles & Reading & Unseen articles\\
+\midrule
+\textbf{Primary}: IANet $-$ HGB D & \fuCPrimary{} \fuCPrimaryCI & negative & \fuCPrimaryUnseen{} \fuCPrimaryUnseenCI\\
+\addlinespace
+HGB: DP $-$ D (popularity horizons) & \fuCFeatPop{} \fuCFeatPopCI & inconclusive & \fuCFeatPopUnseen{}
+  \fuCFeatPopUnseenCI\\
+HGB: DI $-$ D (topic products) & \fuCFeatIx{} \fuCFeatIxCI & inconclusive & \fuCFeatIxUnseen{} \fuCFeatIxUnseenCI\\
+HGB: DPI $-$ D (both) & \fuCFeatBoth{} \fuCFeatBothCI & inconclusive & \fuCFeatBothUnseen{} \fuCFeatBothUnseenCI\\
+IANet $-$ HGB DPI & \fuCArchHgb{} \fuCArchHgbCI & negative & \fuCArchHgbUnseen{} \fuCArchHgbUnseenCI\\
+IANet $-$ MLP DPI & \fuCArchMlp{} \fuCArchMlpCI & inconclusive & \fuCArchMlpUnseen{} \fuCArchMlpUnseenCI\\
+MLP D $-$ HGB D & \fuCMlpHgb{} \fuCMlpHgbCI & negative & \fuCMlpHgbUnseen{} \fuCMlpHgbUnseenCI\\
+MLP: DPI $-$ D & \fuCFeatMlp{} \fuCFeatMlpCI & gain, size unresolved & \fuCFeatMlpUnseen{} \fuCFeatMlpUnseenCI\\
+IANet wide ($\times4$) $-$ IANet & \fuCCapacity{} \fuCCapacityCI & inconclusive & \fuCCapacityUnseen{}
+  \fuCCapacityUnseenCI\\
+IANet clip $-$ IANet & \fuCClip{} \fuCClipCI & inconclusive & \fuCClipUnseen{} \fuCClipUnseenCI\\
+LR D $-$ HGB D & \fuCLrHgb{} \fuCLrHgbCI & negative & \fuCLrHgbUnseen{} \fuCLrHgbUnseenCI\\
+\bottomrule
+\end{tabular}}
+
+\smallskip\raggedright\footnotesize ``Negative'': the interval lies below zero and reaches beyond $-0.005$ (the
+protocol's case ``worsens discrimination''). ``Inconclusive'': the interval contains zero and reaches beyond the
+threshold on at least one side; this is not evidence of equivalence. ``Gain, size unresolved'': the interval lies
+above zero and contains $+0.005$.
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{followup-figure-1-paired-gains.pdf}
+\caption{Paired differences in window AUC on V3 (b8, scored once) for all articles, with 95\,\% paired
+article-bootstrap intervals; red: the primary comparison. Orange bars: range of the three per-seed differences where
+one side is a network and the other a single model; they show seed variation, which is much smaller here than the
+article-sampling uncertainty of the intervals. The grey band marks the protocol's $\pm0.005$ threshold, used as
+context only. Exploratory, development hours only.}
+\label{fig:fu-gains}
+\end{figure}
+
+\fuparagraph{Primary comparison.} The selected interaction-aware network ranks clicks worse than gradient boosting on
+the registered features: IANet minus HGB D is \fuCPrimary{} \fuCPrimaryCI{} on V3, and \fuCPrimaryUnseen{}
+\fuCPrimaryUnseenCI{} for unseen articles. The three seeds agree closely (per-seed differences \fuSeedPrimaryOne,
+\fuSeedPrimaryTwo{} and \fuSeedPrimaryThree); the uncertainty comes from which articles happen to be in the window,
+not from the seed. One single-seed interval, \fuSeedPrimaryTwoCI, touches zero, which is why the per-seed and the
+seed-averaged results are reported separately. Against the feature-matched HGB DPI the network is also lower
+(\fuCArchHgb{} \fuCArchHgbCI).
+
+\fuparagraph{Feature ablations under gradient boosting.} With HGB as the control, adding the popularity horizons
+changes the V3 AUC by \fuCFeatPop{} \fuCFeatPopCI, the topical products by \fuCFeatIx{} \fuCFeatIxCI{} and both by
+\fuCFeatBoth{} \fuCFeatBothCI. All three intervals contain zero, so the follow-up neither shows a gain nor rules out
+a gain of about one hundredth. The tuning folds point the same way and are equally small: pooled over V1 and V2, HGB
+on D, DP, DI and DPI scores \fuHgbDTune, \fuHgbDPTune, \fuHgbDITune{} and \fuHgbDPITune.
+
+\fuparagraph{Architecture, capacity and convergence.} Among networks, the explicit features help the plain MLP (MLP
+DPI minus MLP D \fuCFeatMlp{} \fuCFeatMlpCI, a secondary result that is not promoted), and with the same information
+the interaction-aware architecture adds nothing detectable over the plain MLP (\fuCArchMlp{} \fuCArchMlpCI). Making
+IANet four times wider, from \fuIanetParams{} to \fuIanetWideParams{} trainable weights, changes V3 by \fuCCapacity{}
+\fuCCapacityCI{} and lowered the tuning score (\fuIanetWideTune{} against \fuIanetTune). The networks converge fast:
+for every selected network the tuning AUC on V1 and V2 rose over the first few epochs and fell at every later
+checkpoint (the full grid is in \nolinkurl{tables/followup-tuning-grid.csv}), and the selection rule then took the
+cheapest checkpoint within 0.002 of the best. The wide variant keeps the epoch count of the selected IANet. Both networks stay below every HGB model on the
+tuning windows and on V3.
+
+\fuparagraph{Calibration and extreme predictions (F5).} Clipping the standardized inputs to $\pm5$ leaves the ranking
+unchanged (\fuCClip{} \fuCClipCI) but moves the population-scale calibration slope of IANet from \fuIanetSlope{} to
+\fuIanetClipSlope{} and its log loss from \fuIanetLogLoss{} to \fuIanetClipLogLoss. Without clipping, MLP DPI, IANet
+and the wide IANet give a few predictions above 0.99 on the sampled scale, too few rows or articles to publish their
+count; as in F5, the count and the Brier score of these three models are withheld. With clipping there are none. The HGB models are
+closer to calibrated (slope \fuHgbDSlope{} for HGB D) and LR is not (slope \fuLrDSlope).
+
+\fuparagraph{Change over time.} Every model scores lower on V3 than on the tuning windows: HGB D from \fuHgbDTune{}
+to \fuHgbDVthree, IANet from \fuIanetTune{} to \fuIanetVthree{} and LR from \fuLrDTune{} to \fuLrDVthree. The drop is
+largest for unseen articles, where LR (\fuLrDUnseen) and the networks (\fuMlpDUnseen--\fuMlpDPIUnseen) fall much
+further than HGB (\fuHgbDUnseen). The registered study also found the
+development folds behaving differently from the assessment windows. One
+two-hour window cannot say whether this is a property of that window or a trend.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{followup-figure-2-models.pdf}
+\caption{Window AUC of each selected model on the tuning windows V1 (b6) and V2 (b7), where all configurations were
+chosen, and on V3 (b8), scored once after the freeze, with 95\,\% article-bootstrap interval and, for networks, the
+range over three seeds. Exploratory, development hours only; the registered assessment windows are not used.}
+\label{fig:fu-models}
+\end{figure}
+
+\fuparagraph{Training size (V1 and V2 only).} Figure~\ref{fig:fu-curve} refits the selected HGB D, MLP D and IANet
+on the one, two, three or all most recent fitting blocks before each tuning window. HGB leads at every size on both
+folds. On V1 the three families gain from one to two blocks (HGB from \fuCurveHgbDVoneOne{} to
+\fuCurveHgbDVoneTwo, with \fuCurveRowsVoneOne{} and \fuCurveRowsVoneTwo{} fitting rows) and then level off; on V2
+they keep rising up to all blocks (HGB \fuCurveHgbDVtwoAll{} with \fuCurveRowsVtwoAll{} rows). The gap between HGB
+and the networks narrows on V1 (IANet \fuCurveIanetVoneOne{} against HGB \fuCurveHgbDVoneOne{} with one block,
+\fuCurveIanetVoneAll{} against \fuCurveHgbDVoneAll{} with all) but not consistently on V2 (\fuCurveIanetVtwoOne{}
+against \fuCurveHgbDVtwoOne; \fuCurveIanetVtwoAll{} against \fuCurveHgbDVtwoAll). Adding older blocks changes the
+amount of data, the distance in time and the mix of hours together, and four points per fold cannot separate
+them. The curve gives no basis for saying how many more rows a network would need to match or beat gradient boosting.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{followup-figure-3-learning-curve.pdf}
+\caption{Chronological learning curve on the tuning windows only: window AUC of the selected HGB D, MLP D (mean of
+three seeds) and IANet (mean of three seeds) refitted on the one, two, three or all most recent closed fitting blocks
+before V1 (b6) and V2 (b7). Amount of data, recency and time of day vary together. V3 is not used.}
+\label{fig:fu-curve}
+\end{figure}
+
+\fuparagraph{Answer.} On these data, no. Neither the time-aware popularity horizons nor the explicit topical products
+measurably improved the ranking of a competitive gradient-boosting model, and the interaction-aware network ranked
+worse than gradient boosting by about three hundredths of AUC, with every seed and every slice pointing the same way.
+More network capacity did not help, the networks stopped improving after a few epochs, and in the learning curve the
+networks did not catch up with gradient boosting. That is what a setting limited by its data, rather than by model
+capacity, would look like. It does not prove that it is one, because only one evening of one newspaper was examined,
+and the follow-up used hours that had been explored before.

@@ -1,0 +1,23 @@
+contrast,role,first,second,slice,estimate,ci_low,ci_high,se,share_le_0,invalid_draws,B,per_seed_min,per_seed_max,reading
+primary,primary,ianet_DP,hgb_D,all,-0.0329,-0.0537,-0.0032,0.013,0.9905,0,2000,-0.0334,-0.0319,worsens discrimination (negative result)
+primary,primary,ianet_DP,hgb_D,unseen,-0.0743,-0.1041,-0.0067,0.0265,0.984,0,2000,,,worsens discrimination (negative result)
+feat_pop_hgb,secondary,hgb_DP,hgb_D,all,0.005,-0.0023,0.0128,0.0042,0.169,0,2000,,,inconclusive at this sample size
+feat_pop_hgb,secondary,hgb_DP,hgb_D,unseen,0.0076,-0.0107,0.0203,0.0084,0.2975,0,2000,,,inconclusive at this sample size
+feat_ix_hgb,secondary,hgb_DI,hgb_D,all,0.0035,-0.0026,0.0084,0.0028,0.1375,0,2000,,,inconclusive at this sample size
+feat_ix_hgb,secondary,hgb_DI,hgb_D,unseen,0.0005,-0.0152,0.0112,0.0067,0.5475,0,2000,,,inconclusive at this sample size
+feat_both_hgb,secondary,hgb_DPI,hgb_D,all,0.0047,-0.0008,0.0096,0.0027,0.0515,0,2000,,,inconclusive at this sample size
+feat_both_hgb,secondary,hgb_DPI,hgb_D,unseen,0.0033,-0.0101,0.0152,0.0063,0.358,0,2000,,,inconclusive at this sample size
+arch_vs_hgb_matched,secondary,ianet_DP,hgb_DPI,all,-0.0375,-0.0595,-0.0064,0.0138,0.9965,0,2000,-0.0381,-0.0365,worsens discrimination (negative result)
+arch_vs_hgb_matched,secondary,ianet_DP,hgb_DPI,unseen,-0.0776,-0.1142,-0.0057,0.0304,0.9805,0,2000,,,worsens discrimination (negative result)
+arch_vs_mlp_matched,secondary,ianet_DP,mlp_DPI,all,-0.0021,-0.0148,0.0116,0.0067,0.6455,0,2000,,,inconclusive at this sample size
+arch_vs_mlp_matched,secondary,ianet_DP,mlp_DPI,unseen,-0.0113,-0.0355,0.0056,0.0103,0.9365,0,2000,,,inconclusive at this sample size
+mlp_vs_hgb,secondary,mlp_D,hgb_D,all,-0.0438,-0.0724,-0.0019,0.0182,0.9805,0,2000,-0.0466,-0.0416,worsens discrimination (negative result)
+mlp_vs_hgb,secondary,mlp_D,hgb_D,unseen,-0.0914,-0.1346,-0.0121,0.0338,0.989,0,2000,,,worsens discrimination (negative result)
+feat_both_mlp,secondary,mlp_DPI,mlp_D,all,0.0131,0.0007,0.0239,0.0059,0.02,0,2000,,,gain; whether it reaches the research threshold is unresolved
+feat_both_mlp,secondary,mlp_DPI,mlp_D,unseen,0.0285,0.0048,0.0514,0.0126,0.0065,0,2000,,,gain; whether it reaches the research threshold is unresolved
+capacity,secondary,ianet_wide,ianet_DP,all,0.0025,-0.0056,0.0084,0.0035,0.283,0,2000,,,inconclusive at this sample size
+capacity,secondary,ianet_wide,ianet_DP,unseen,0.0032,-0.015,0.0132,0.0075,0.4545,0,2000,,,inconclusive at this sample size
+clip,secondary,ianet_clip,ianet_DP,all,0.0004,-0.0172,0.0171,0.0091,0.4515,0,2000,,,inconclusive at this sample size
+clip,secondary,ianet_clip,ianet_DP,unseen,-0.0025,-0.0288,0.0184,0.0126,0.521,0,2000,,,inconclusive at this sample size
+lr_vs_hgb,secondary,lr_D,hgb_D,all,-0.0741,-0.1213,-0.0143,0.029,1.0,0,2000,,,worsens discrimination (negative result)
+lr_vs_hgb,secondary,lr_D,hgb_D,unseen,-0.1244,-0.1972,-0.01,0.0536,0.9875,0,2000,,,worsens discrimination (negative result)
